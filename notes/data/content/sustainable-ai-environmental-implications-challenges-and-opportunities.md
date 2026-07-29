@@ -1,0 +1,13 @@
+- The paper documents several important quantitative facts about the environmental footprint of industrial AI:
+  - Meta’s recommendation data increased by 2.4× and 1.9× from 2019 to 2021, leading to a 3.2× increase in data-ingestion bandwidth demand.
+  - Meta’s recommendation and ranking model sizes increased by 20× from 2019 to 2021, while GPU memory capacity increased by less than 2× every two years.
+  - AI training infrastructure capacity at Meta increased by 2.9× over 1.5 years, and inference infrastructure capacity increased by 2.5×.
+  - Meta’s data-center electricity use reached more than 7.17 million MWh in 2020.
+  - In Meta’s AI infrastructure, the rough power-capacity breakdown is 10:20:70 across Experimentation, Training, and Inference.
+  - For one large recommendation model, the energy footprint is roughly 31:29:40 across Data, Experimentation/Training, and Inference.
+  - More than 50% of Meta’s emissions come from Scope 3 value-chain emissions, meaning that embodied carbon from hardware manufacturing is a major component of AI’s total carbon footprint.
+  - For large-scale ML tasks, the embodied and location-based operational carbon footprint is roughly split as 30% / 70%; after carbon-free energy is considered, manufacturing carbon can become the dominant source.
+  - Hardware-software co-design reduced the operational energy footprint of one Transformer-based language model by more than 800×.
+  - Meta achieved an average 20% operational power reduction every six months, but overall AI infrastructure continued to scale, producing a Jevons-paradox effect.
+
+- The paper addresses the ==carbon-emission== problem faced by AI companies. Its main argument is that AI firms should not evaluate sustainability only by the electricity used to train a single large model. Instead, they must account for the full carbon footprint of AI, including data processing, experimentation, training, inference, hardware manufacturing, data-center operation, and edge/on-device computation. The key issue is that AI firms continuously scale data, models, infrastructure, and inference traffic, so carbon emissions are an ongoing operational and supply-chain problem rather than a one-time model-training cost.

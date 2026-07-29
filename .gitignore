@@ -1,3 +1,5 @@
 TC101/
 TC202/
 .DS_Store
+__pycache__/
+*.pyc

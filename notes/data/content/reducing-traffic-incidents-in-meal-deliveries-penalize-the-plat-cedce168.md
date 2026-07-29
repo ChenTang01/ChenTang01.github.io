@@ -1,0 +1,9 @@
+- The main conclusion is that ==*penalizing the platform is more effective than directly penalizing drivers in reducing meal-delivery traffic incidents.*==
+- The key mechanism is that unsafe driving is not modeled as purely driver-initiated behavior. Instead, it is induced by the platform’s aggressive delivery-time promises and commission design.
+- The model has four parties: the government, the platform, customers, and independent drivers.
+  - The government first chooses the penalty scheme $(A,R)$, where $A$ is the penalty on drivers and $R$ is the penalty on the platform.
+  - The platform then observes $(A,R)$ and customer type $(x,v)$, and chooses the delivery fee $kx$ and driver commission $bx$ to maximize expected profit.
+  - The customer utility is $\sigma(x,v,k,t)=v-kx-\beta t$, where $x$ is delivery distance, $v$ is meal valuation, $kx$ is the delivery fee, and $\beta t$ is waiting-time disutility.
+  - The driver chooses whether to accept the order and how fast to deliver. The driver’s expected earning rate is $u(t;b,x,A)=(1-G(t;x))bx/t-G(t;x)A$, where $G(t;x)$ is the incident probability.
+  - The platform profit is $\pi=(1-G(t;x))[\gamma+(k-b)x]-G(t;x)R$, where $\gamma$ is the platform’s restaurant-side revenue and $R$ is the platform penalty after an incident.
+  - The government maximizes total social surplus, which includes platform profit, customer surplus, driver earnings, and public safety benefits: $S=\pi^*+\sigma^*+u^*T^*+(1-G(T^*))P$.

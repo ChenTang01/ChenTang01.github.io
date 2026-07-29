@@ -1,193 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Chen Tang is a Ph.D. student in Operations Management at Georgia Tech."
+      content="Chen Tang is a Ph.D. student in Operations Management at Georgia Institute of Technology."
     />
+    <meta name="theme-color" content="#f1efe9" />
     <title>Chen Tang</title>
     <link
       rel="icon"
       href="https://www.gatech.edu/themes/custom/gatech/favicon.ico"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/css/site.css?v=20260630h" />
-    <script defer src="assets/js/site.js?v=20260629"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20260729c" />
+    <script defer src="assets/js/site.js?v=20260729c"></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="site-header" data-site-header>
-      <button
-        class="menu-button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-menu"
-        aria-label="Open navigation"
-        data-menu-button
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </header>
+    <main class="landing" id="main-content">
+      <canvas
+        class="fold-canvas"
+        aria-hidden="true"
+        data-fold-canvas
+      ></canvas>
+      <div class="scene-veil" aria-hidden="true"></div>
 
-    <div class="menu-scrim" data-menu-scrim></div>
-    <aside class="site-menu" id="site-menu" aria-hidden="true" data-site-menu>
-      <div class="site-menu__inner">
-        <p class="eyebrow">Navigate</p>
-        <nav aria-label="Primary navigation">
-          <a href="#top"><span>01</span>Home</a>
-          <a href="#education"><span>02</span>Education</a>
-          <a href="#research"><span>03</span>Research</a>
-          <a href="#service"><span>04</span>Service</a>
-          <a href="pdf/file/Chen_Tang.pdf"><span>05</span>My CV</a>
-        </nav>
-      </div>
-    </aside>
-
-    <main id="main-content">
-      <section class="hero" id="top">
-        <div class="hero__ambient" aria-hidden="true"></div>
-        <div class="hero__content">
-          <div class="hero__copy" data-reveal>
-            <h1>Chen Tang</h1>
-            <p class="hero__lede">
-              I study <span class="research-focus">sustainable operations</span>
-              and <span class="research-focus">operations in AI</span> using
-              optimization, game theory, and machine learning.
-            </p>
-            <div class="hero__actions">
-              <a
-                class="button button--primary button--hero"
-                href="pdf/file/Chen_Tang.pdf"
-                >My CV</a
-              >
-              <div class="hero__contact" aria-label="Contact information">
-                <span>Chen.Tang@scheller.gatech.edu</span>
-                <a href="https://github.com/ChenTang01"
-                  >GitHub <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
-          </div>
-
-          <figure class="portrait" data-reveal data-reveal-delay="1">
-            <div class="portrait__frame">
-              <img src="images/self1.jpg" alt="Portrait of Chen Tang" />
-            </div>
-          </figure>
-        </div>
-
-        <a class="scroll-cue" href="#education" aria-label="Scroll to education">
-          <span>Scroll</span>
-          <i aria-hidden="true"></i>
-        </a>
+      <section class="identity" aria-labelledby="person-name">
+        <h1 id="person-name">Chen Tang</h1>
+        <p>
+          Ph.D. Student in Operations Management at Georgia Institute of
+          Technology
+        </p>
       </section>
 
-      <section class="section education-section" id="education">
-        <div class="section-heading" data-reveal>
-          <h2>Education</h2>
-        </div>
-
-        <div class="education-list education-list--wide" data-reveal>
-          <article>
-            <div class="education-list__year">2025—</div>
-            <div>
-              <h3>Georgia Institute of Technology</h3>
-              <p>Ph.D. in Operations Management</p>
-            </div>
-          </article>
-          <article>
-            <div class="education-list__year">2023—25</div>
-            <div>
-              <h3>The Chinese University of Hong Kong, Shenzhen</h3>
-              <p>M.Sc. in Data Science</p>
-            </div>
-          </article>
-          <article>
-            <div class="education-list__year">2019—23</div>
-            <div>
-              <h3>Shanghai University of Finance and Economics</h3>
-              <p>B.Mgt. in Business Analytics</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section research-section" id="research">
-        <div class="section-heading" data-reveal>
-          <h2>Research</h2>
-        </div>
-
-        <article class="research-paper" data-reveal>
-          <div class="research-paper__meta">
-            <span>2024</span>
-            <span>Solo Work</span>
-          </div>
-          <div class="research-paper__body">
-            <h3>
-              <a href="pdf/file/Algorithmic_Collusion_Paper.pdf">
-                Algorithmic Collusion of Dynamic Pricing: Past, Present and
-                Future
-              </a>
-            </h3>
-            <div class="research-paper__links" aria-label="Paper links">
-              <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4891632">SSRN</a>
-              <a
-                href="https://github.com/ChenTang01/Algorithmic_Collusion_in_Dynamic_Pricing"
-                >Tutorial</a
-              >
-              <a href="pdf/pre/collusion.pdf">Presentation</a>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="section service-section" id="service">
-        <div class="section-heading" data-reveal>
-          <h2>Service</h2>
-        </div>
-        <div
-          class="education-list education-list--wide service-list"
-          data-reveal
+      <nav class="line-actions" aria-label="Profile links">
+        <a
+          class="line-node line-node--start"
+          href="pdf/Chen_Tang.pdf"
+          aria-label="Open Chen Tang's curriculum vitae (PDF)"
+          data-line-node="cv"
         >
-          <article>
-            <div class="education-list__year">Ad hoc Reviewer for</div>
-            <div>
-              <h3>Service Science</h3>
-            </div>
-          </article>
-        </div>
-      </section>
+          <span class="line-node__dot" aria-hidden="true"></span>
+          <span class="line-node__label">CV</span>
+        </a>
 
-      <section class="section notes-section" id="notes">
-        <div class="notes-card" data-reveal>
-          <div class="notes-card__content">
-            <h2>Reading Notes</h2>
-            <p>
-              For each paper I read, I summarize several takeaways for myself:
-              an idea, a modeling approach, a step in a proof, or a conclusion.
-            </p>
-            <a class="button button--light" href="notes/">
-              Open the notes <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="notes-card__orb" aria-hidden="true"></div>
-        </div>
-      </section>
+        <a
+          class="line-node line-node--end"
+          href="notes/"
+          aria-label="Open Chen Tang's notes"
+          data-line-node="notes"
+          data-notes-transition
+        >
+          <span class="line-node__dot" aria-hidden="true"></span>
+          <span class="line-node__label">Notes</span>
+        </a>
+      </nav>
 
+      <div class="transition-wash" aria-hidden="true"></div>
     </main>
-
-    <footer class="site-footer">
-      <p>© <span data-current-year></span> Chen Tang</p>
-    </footer>
   </body>
 </html>

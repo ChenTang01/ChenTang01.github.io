@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/ChenTang01/Notes",
+    "ref": "main",
+    "commit": "6effc36d0f3129f9410dbf364618ef199f549cc0",
+    "contentHash": "29a2378bf93b8e9ead6a921c4ca9562c05556a0ed00f4ff5a2290ef17be6ae70"
+  },
+  "notes": [
+    {
+      "id": "reducing-traffic-incidents-in-meal-deliveries-penalize-the-plat-cedce168",
+      "order": 1,
+      "title": "Reducing Traffic Incidents in Meal Deliveries: Penalize the Platform or Its Independent Drivers?",
+      "meta": "MSOM (2026) Wenchang Zhang, Christopher S. Tang, Liu Ming, Yue Cheng",
+      "venue": "MSOM",
+      "year": 2026,
+      "authorsText": "Wenchang Zhang, Christopher S. Tang, Liu Ming, Yue Cheng",
+      "contentUrl": "data/content/reducing-traffic-incidents-in-meal-deliveries-penalize-the-plat-cedce168.md"
+    },
+    {
+      "id": "evolution-of-ride-services-from-ride-hailing-to-autonomous-vehicles",
+      "order": 2,
+      "title": "Evolution of Ride Services: From Ride Hailing to Autonomous Vehicles",
+      "meta": "MS (2026) Daehoon Noh, Tunay I. Tunca, Yi Xu",
+      "venue": "MS",
+      "year": 2026,
+      "authorsText": "Daehoon Noh, Tunay I. Tunca, Yi Xu",
+      "contentUrl": "data/content/evolution-of-ride-services-from-ride-hailing-to-autonomous-vehicles.md"
+    },
+    {
+      "id": "single-period-multiproduct-inventory-models-with-substitution",
+      "order": 3,
+      "title": "Single-Period Multiproduct Inventory Models with Substitution",
+      "meta": "OR (1999) Yehuda Bassok, Ravi Anupindi, Ram Akella",
+      "venue": "OR",
+      "year": 1999,
+      "authorsText": "Yehuda Bassok, Ravi Anupindi, Ram Akella",
+      "contentUrl": "data/content/single-period-multiproduct-inventory-models-with-substitution.md"
+    },
+    {
+      "id": "principles-on-the-benefits-of-manufacturing-process-flexibility",
+      "order": 4,
+      "title": "Principles on the Benefits of Manufacturing Process Flexibility",
+      "meta": "MS (1995) William C. Jordan, Stephen C. Graves",
+      "venue": "MS",
+      "year": 1995,
+      "authorsText": "William C. Jordan, Stephen C. Graves",
+      "contentUrl": "data/content/principles-on-the-benefits-of-manufacturing-process-flexibility.md"
+    },
+    {
+      "id": "sustainable-ai-environmental-implications-challenges-and-opportunities",
+      "order": 5,
+      "title": "Sustainable AI: Environmental Implications, Challenges and Opportunities",
+      "meta": "MLSys (2022) Carole-Jean Wu et al.",
+      "venue": "MLSys",
+      "year": 2022,
+      "authorsText": "Carole-Jean Wu et al.",
+      "contentUrl": "data/content/sustainable-ai-environmental-implications-challenges-and-opportunities.md"
+    },
+    {
+      "id": "a-review-of-flexible-processes-and-operations",
+      "order": 6,
+      "title": "A Review of Flexible Processes and Operations",
+      "meta": "POM (2021) Shixin Wang, Xuan Wang, Jiawei Zhang",
+      "venue": "POM",
+      "year": 2021,
+      "authorsText": "Shixin Wang, Xuan Wang, Jiawei Zhang",
+      "contentUrl": "data/content/a-review-of-flexible-processes-and-operations.md"
+    },
+    {
+      "id": "managing-payment-flexibility-in-rent-to-own-contracts-for-off-g-34e2adfd",
+      "order": 7,
+      "title": "Managing Payment Flexibility in Rent-to-Own Contracts for Off-Grid Energy Products",
+      "meta": "MSOM (2026) Jose A. Guajardo, Elaheh Rashidinejad, Gonzalo Romero, Hosain Zaman",
+      "venue": "MSOM",
+      "year": 2026,
+      "authorsText": "Jose A. Guajardo, Elaheh Rashidinejad, Gonzalo Romero, Hosain Zaman",
+      "contentUrl": "data/content/managing-payment-flexibility-in-rent-to-own-contracts-for-off-g-34e2adfd.md"
+    }
+  ]
+}

@@ -50,6 +50,10 @@
           element: document.querySelector('[data-line-node="cv"]'),
           index: 0
         },
+        linkedin: {
+          element: document.querySelector('[data-line-node="linkedin"]'),
+          index: 5
+        },
         notes: {
           element: document.querySelector('[data-line-node="notes"]'),
           index: this.model.length - 1

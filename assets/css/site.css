@@ -244,6 +244,53 @@ a {
   outline-offset: 3px;
 }
 
+.line-node--atlas:hover,
+.line-node--atlas:focus {
+  z-index: 1;
+}
+
+.line-node__description {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: min(272px, calc(100vw - 40px));
+  padding: 17px 19px;
+  color: var(--ink-soft);
+  background: var(--paper-bright);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(18, 21, 18, 0.08);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.55;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(calc(-50% + var(--description-shift, 0px)), 8px);
+  transition:
+    opacity 220ms ease,
+    transform 320ms var(--ease-out),
+    visibility 220ms;
+}
+
+.line-node__description::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 12px;
+  content: "";
+}
+
+.line-node--atlas:not(.is-description-dismissed):hover .line-node__description,
+.line-node--atlas:not(.is-description-dismissed):focus .line-node__description {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(calc(-50% + var(--description-shift, 0px)), 0);
+}
+
 .transition-wash {
   position: fixed;
   z-index: 90;
@@ -362,6 +409,32 @@ a {
   .line-node--middle:hover .line-node__label,
   .line-node--middle:focus-visible .line-node__label {
     transform: translate(-50%, -4px);
+  }
+
+  .line-node--atlas .line-node__label {
+    top: calc(50% + var(--atlas-label-offset, 12px));
+    bottom: auto;
+  }
+
+  .line-node--atlas::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: calc(var(--atlas-label-offset, 12px) + 4px);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .line-node--atlas::after {
+    position: absolute;
+    top: calc(50% + 7px);
+    left: 50%;
+    width: 1px;
+    height: max(0px, calc(var(--atlas-label-offset, 12px) - 12px));
+    content: "";
+    pointer-events: none;
+    background: var(--line);
   }
 }
 

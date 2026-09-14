@@ -1,0 +1,3 @@
+- In a non-stationary environment the demand can be decomposed into $D_t=\mu_t+\epsilon_t$, where the two parts can't be observed separately.
+- First estimate $\hat\mu_t=\frac{\sum_{s=1}^{t-1} w_{t-1,s} D_s} {\sum_{s=1}^{t-1} w_{t-1,s}}$ using exponential / polynomial decaying. This is biased and there is a balance between learning versus information depreciation.
+- Stage two: $\widehat{\varepsilon}_t = D_t-\widehat{\mu}_t$. This estimation algorithm has a very good theoretical performance.

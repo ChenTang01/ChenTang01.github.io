@@ -3,8 +3,8 @@
   "source": {
     "repository": "https://github.com/ChenTang01/Notes",
     "ref": "main",
-    "commit": "6effc36d0f3129f9410dbf364618ef199f549cc0",
-    "contentHash": "29a2378bf93b8e9ead6a921c4ca9562c05556a0ed00f4ff5a2290ef17be6ae70"
+    "commit": "370f14285dc3a42aa3bac0d0e83ae538bfd6b07e",
+    "contentHash": "ebe7649920eb8b72725dccfcb0bfa9cf6cf77414bce69c201f6675a204a99208"
   },
   "notes": [
     {
@@ -76,6 +76,16 @@
       "year": 2026,
       "authorsText": "Jose A. Guajardo, Elaheh Rashidinejad, Gonzalo Romero, Hosain Zaman",
       "contentUrl": "data/content/managing-payment-flexibility-in-rent-to-own-contracts-for-off-g-34e2adfd.md"
+    },
+    {
+      "id": "the-nonstationary-newsvendor-data-driven-nonparametric-learning",
+      "order": 8,
+      "title": "The Nonstationary Newsvendor: Data-Driven Nonparametric Learning",
+      "meta": "MS (2026) Nuri Bora Keskin, Xu Min, Jing-Sheng Son",
+      "venue": "MS",
+      "year": 2026,
+      "authorsText": "Nuri Bora Keskin, Xu Min, Jing-Sheng Son",
+      "contentUrl": "data/content/the-nonstationary-newsvendor-data-driven-nonparametric-learning.md"
     }
   ]
 }

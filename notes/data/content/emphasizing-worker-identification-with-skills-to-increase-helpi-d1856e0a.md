@@ -1,0 +1,2 @@
+- Under manufacturer's digital transformation, whether identification with skills can boost productivity through helping (compared to identification with machines)?
+- This paper was peer-reviewed and conditionally accepted before the experiment begins. The results reject the null hypothesis, potentially because the identification with machines also increases and cancel the effect.

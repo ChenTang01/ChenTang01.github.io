@@ -3,8 +3,8 @@
   "source": {
     "repository": "https://github.com/ChenTang01/Notes",
     "ref": "main",
-    "commit": "370f14285dc3a42aa3bac0d0e83ae538bfd6b07e",
-    "contentHash": "ebe7649920eb8b72725dccfcb0bfa9cf6cf77414bce69c201f6675a204a99208"
+    "commit": "d85d233175c644385e77abcaf2a9bd27ead9793d",
+    "contentHash": "b9f9f008bd24133ff07fbb5367003ae6becf3ec579dcf0422815cfffc9a935f0"
   },
   "notes": [
     {
@@ -86,6 +86,16 @@
       "year": 2026,
       "authorsText": "Nuri Bora Keskin, Xu Min, Jing-Sheng Son",
       "contentUrl": "data/content/the-nonstationary-newsvendor-data-driven-nonparametric-learning.md"
+    },
+    {
+      "id": "emphasizing-worker-identification-with-skills-to-increase-helpi-d1856e0a",
+      "order": 9,
+      "title": "Emphasizing Worker Identification with Skills to Increase Helping and Productivity in Production: A Field Experiment",
+      "meta": "JOM (2024) Henrik Franke, Daniel Kwasnitschka, Jan B. Schmutz, Torbjørn H. Netland",
+      "venue": "JOM",
+      "year": 2024,
+      "authorsText": "Henrik Franke, Daniel Kwasnitschka, Jan B. Schmutz, Torbjørn H. Netland",
+      "contentUrl": "data/content/emphasizing-worker-identification-with-skills-to-increase-helpi-d1856e0a.md"
     }
   ]
 }

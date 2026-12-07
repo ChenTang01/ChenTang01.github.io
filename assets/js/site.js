@@ -54,10 +54,6 @@
           element: document.querySelector('[data-line-node="linkedin"]'),
           index: 5
         },
-        atlas: {
-          element: document.querySelector('[data-line-node="atlas"]'),
-          index: 8
-        },
         notes: {
           element: document.querySelector('[data-line-node="notes"]'),
           index: this.model.length - 1
@@ -113,7 +109,6 @@
         if (!element) return;
 
         element.addEventListener("pointerenter", () => {
-          element.classList.remove("is-description-dismissed");
           this.hoveredAction = index;
           this.render();
         });
@@ -124,7 +119,6 @@
         });
 
         element.addEventListener("focus", () => {
-          element.classList.remove("is-description-dismissed");
           this.focusedAction = index;
           this.render();
         });
@@ -133,12 +127,6 @@
           this.focusedAction = null;
           this.render();
         });
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          this.actions.atlas.element?.classList.add("is-description-dismissed");
-        }
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -268,17 +256,6 @@
         action.element.style.setProperty("--node-x", `${point.x.toFixed(2)}px`);
         action.element.style.setProperty("--node-y", `${point.y.toFixed(2)}px`);
 
-        if (name === "atlas") {
-          const description = action.element.querySelector(".line-node__description");
-          if (description) {
-            const linkBounds = action.element.getBoundingClientRect();
-            const center = linkBounds.left + linkBounds.width / 2;
-            const halfWidth = description.offsetWidth / 2;
-            const shiftedCenter = clamp(center, halfWidth + 20, this.width - halfWidth - 20);
-            action.element.style.setProperty("--description-shift", `${shiftedCenter - center}px`);
-          }
-        }
-
         if (name === "notes") {
           const viewportX = point.x + bounds.left;
           const viewportY = point.y + bounds.top;
@@ -286,21 +263,6 @@
           document.body.style.setProperty("--notes-y", `${viewportY.toFixed(2)}px`);
         }
       });
-
-      const atlas = this.actions.atlas.element;
-      if (atlas && this.width <= 760) {
-        const neighboringBottom = Math.max(
-          ...Object.entries(this.actions)
-            .filter(([name]) => name !== "atlas")
-            .map(([, action]) =>
-              action.element?.querySelector(".line-node__label")?.getBoundingClientRect().bottom ?? 0
-            )
-        );
-        const nodeY = this.projected[this.actions.atlas.index].y + bounds.top;
-        atlas.style.setProperty("--atlas-label-offset", `${Math.max(12, neighboringBottom + 10 - nodeY)}px`);
-      } else {
-        atlas?.style.removeProperty("--atlas-label-offset");
-      }
     }
 
     nearestVertex() {

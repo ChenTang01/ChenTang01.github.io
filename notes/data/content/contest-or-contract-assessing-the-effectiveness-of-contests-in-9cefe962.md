@@ -1,0 +1,3 @@
+- For ideation tasks, the contract mode is better than contest mode. 
+- The "Copying Behavior" is a key mechanism: more contest people can increase the work similarity and reduce innovation.
+- Identification: Use PSM to match similar tasks but in different modes.

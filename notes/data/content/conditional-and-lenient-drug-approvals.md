@@ -1,0 +1,2 @@
+- Key Takeway and Intuition: When the testing cost for a new drug is high, conditional (sell to a fraction of the market) and lenient (a lower testing threshhold than average) drug approvals can replace subsidies, incentivising comapnies to do Phase-3 drug test.
+- Simple policy can perform good: a take-it-or-Leave-it Offer (a conditional approval scale $a_1\in[0,1]$, a final approval threshold $\eta \in [0,1]$).

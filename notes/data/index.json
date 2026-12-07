@@ -3,8 +3,8 @@
   "source": {
     "repository": "https://github.com/ChenTang01/Notes",
     "ref": "main",
-    "commit": "d85d233175c644385e77abcaf2a9bd27ead9793d",
-    "contentHash": "b9f9f008bd24133ff07fbb5367003ae6becf3ec579dcf0422815cfffc9a935f0"
+    "commit": "85faf3b8bddbe1e08f19056f8620fde0505d5b0d",
+    "contentHash": "7700b7ec2c074c91da2b6528489d60ddcd54757dd6b01eddca8855ebd3dee487"
   },
   "notes": [
     {
@@ -96,6 +96,36 @@
       "year": 2024,
       "authorsText": "Henrik Franke, Daniel Kwasnitschka, Jan B. Schmutz, Torbjørn H. Netland",
       "contentUrl": "data/content/emphasizing-worker-identification-with-skills-to-increase-helpi-d1856e0a.md"
+    },
+    {
+      "id": "conditional-and-lenient-drug-approvals",
+      "order": 10,
+      "title": "Conditional and Lenient Drug Approvals",
+      "meta": "MS (2026) Chenxi Xu, Giuseppe Lopomo, David Ridley, Peng Sun",
+      "venue": "MS",
+      "year": 2026,
+      "authorsText": "Chenxi Xu, Giuseppe Lopomo, David Ridley, Peng Sun",
+      "contentUrl": "data/content/conditional-and-lenient-drug-approvals.md"
+    },
+    {
+      "id": "contest-or-contract-assessing-the-effectiveness-of-contests-in-9cefe962",
+      "order": 11,
+      "title": "Contest or Contract: Assessing the Effectiveness of Contests in Online Labor Markets",
+      "meta": "MS (2026) Jason Chan, Jiahui Mo, Tingting Nian, Nila Zhang",
+      "venue": "MS",
+      "year": 2026,
+      "authorsText": "Jason Chan, Jiahui Mo, Tingting Nian, Nila Zhang",
+      "contentUrl": "data/content/contest-or-contract-assessing-the-effectiveness-of-contests-in-9cefe962.md"
+    },
+    {
+      "id": "asymptotic-optimality-of-c-rule-for-llm-inference-scheduling-un-0f4fed25",
+      "order": 12,
+      "title": "Asymptotic Optimality of cμ-Rule for LLM Inference Scheduling under Memory Constraint",
+      "meta": "Working Paper (2026) Zhenghao Li, Shengbo Wang, Nian Si",
+      "venue": "Working Paper",
+      "year": 2026,
+      "authorsText": "Zhenghao Li, Shengbo Wang, Nian Si",
+      "contentUrl": "data/content/asymptotic-optimality-of-c-rule-for-llm-inference-scheduling-un-0f4fed25.md"
     }
   ]
 }

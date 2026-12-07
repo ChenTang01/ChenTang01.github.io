@@ -1,0 +1,4 @@
+- Each LLM request can be grouped in one of $j$ classes: $s_j$ is prompt length (known), and $o_j$ is the output length (unknown).
+- Each request consumes $\left\lceil \frac{s_j}{c_{\mathrm{chunk}}} \right\rceil$ Profile steps and $o_j-1$ decode steps. 
+- Each GPU can take many requests at the same time, **the time of each GPU step depends** on the number of prefill tokens + KV cache, and there is always a **constraint on the total KV cache** (GPU memory).
+- The **effective service rate** $\mu_j$ is calculated by assuming the GPU only serves the class $j$.

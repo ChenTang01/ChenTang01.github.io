@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build deterministic notes data from ChenTang01/Notes.
-
-The source repository currently stores every note as a top-level list item in
-README.md.  This script turns those items into a small JSON index plus one
-Markdown file per note, and mirrors only the local images that the notes use.
-"""
+"""Generate the website's note index and pages from notes/README.md."""
 
 from __future__ import annotations
 
@@ -19,16 +14,11 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-import uuid
-from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
-from typing import Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 
-REPOSITORY = "https://github.com/ChenTang01/Notes"
-CLONE_URL = f"{REPOSITORY}.git"
-DEFAULT_REF = "main"
 SITE_ROOT = Path(__file__).resolve().parents[1]
 NOTES_ROOT = SITE_ROOT / "notes"
 
@@ -70,86 +60,43 @@ class SyncError(RuntimeError):
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Sync the public Notes repository into static website data."
-    )
-    parser.add_argument(
-        "--source",
-        type=Path,
-        help="Use an existing Notes checkout instead of cloning the public repository.",
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Check whether generated files are current without changing them.",
+        help="Check generated files without changing them.",
     )
     parser.add_argument(
-        "--repo",
-        default=CLONE_URL,
-        help=argparse.SUPPRESS,
-    )
-    parser.add_argument(
-        "--ref",
-        default=DEFAULT_REF,
-        help=argparse.SUPPRESS,
+        "--staged",
+        action="store_true",
+        help="Generate from the versions of README.md and images staged in Git.",
     )
     return parser.parse_args(argv)
 
 
-def run_git(arguments: Sequence[str], cwd: Optional[Path] = None) -> str:
-    command = ["git", *arguments]
+def source_checkout(staged: bool, stage: Path) -> Path:
+    if not staged:
+        return NOTES_ROOT
+
+    # Git supplies the active index to hooks, including for git commit -a.
+    checkout = stage / "staged"
+    checkout.mkdir()
     try:
-        completed = subprocess.run(
-            command,
-            cwd=str(cwd) if cwd else None,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
+        files = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "notes/README.md", "notes/pic"],
+            cwd=SITE_ROOT,
         )
-    except FileNotFoundError as error:
-        raise SyncError("git is required but was not found on PATH") from error
-
-    if completed.returncode != 0:
-        detail = completed.stderr.strip() or completed.stdout.strip()
-        raise SyncError(f"{' '.join(command)} failed: {detail}")
-    return completed.stdout.strip()
-
-
-@contextmanager
-def source_checkout(args: argparse.Namespace) -> Iterator[Path]:
-    if args.source:
-        source = args.source.expanduser().resolve()
-        if not source.is_dir():
-            raise SyncError(f"source directory does not exist: {source}")
-        yield source
-        return
-
-    with tempfile.TemporaryDirectory(prefix="chen-notes-") as temporary:
-        source = Path(temporary) / "Notes"
-        run_git(
-            [
-                "clone",
-                "--depth",
-                "1",
-                "--single-branch",
-                "--branch",
-                args.ref,
-                args.repo,
-                str(source),
-            ]
+        subprocess.run(
+            ["git", "checkout-index", f"--prefix={checkout}/", "--stdin", "-z"],
+            cwd=SITE_ROOT,
+            input=files,
+            check=True,
         )
-        yield source
-
-
-def git_commit(source: Path) -> Optional[str]:
-    try:
-        commit = run_git(["rev-parse", "HEAD"], cwd=source)
-    except SyncError:
-        return None
-    if re.fullmatch(r"[0-9a-fA-F]{40}", commit):
-        return commit.lower()
-    return None
+    except subprocess.CalledProcessError as error:
+        raise SyncError("could not read the staged Notes source") from error
+    if not (checkout / "notes" / "README.md").is_file():
+        raise SyncError("stage notes/README.md before committing")
+    return checkout / "notes"
 
 
 def slugify(title: str) -> str:
@@ -253,6 +200,8 @@ def local_asset(
     if not clean_parts:
         raise SyncError(f"empty local image path: {url!r}")
     relative = PurePosixPath(*clean_parts)
+    if len(relative.parts) < 2 or relative.parts[0] != "pic":
+        raise SyncError(f"local images must be under notes/pic: {url!r}")
 
     if relative.suffix.lower() not in ALLOWED_IMAGE_SUFFIXES:
         raise SyncError(f"unsupported local image type: {relative.as_posix()}")
@@ -280,7 +229,7 @@ def local_asset(
     assets[relative] = resolved
 
     encoded_path = quote(relative.as_posix(), safe="/-._~")
-    rewritten = urlunsplit(("", "", f"media/{encoded_path}", parsed.query, parsed.fragment))
+    rewritten = urlunsplit(("", "", encoded_path, parsed.query, parsed.fragment))
     return rewritten, True
 
 
@@ -343,7 +292,7 @@ def write_utf8(path: Path, value: str) -> None:
         output.write(value)
 
 
-def build_outputs(source: Path, stage: Path, repository: str, ref: str) -> None:
+def build_outputs(source: Path, stage: Path) -> None:
     readme = source / "README.md"
     if not readme.is_file():
         raise SyncError(f"source README.md does not exist: {readme}")
@@ -361,9 +310,7 @@ def build_outputs(source: Path, stage: Path, repository: str, ref: str) -> None:
 
     data = stage / "data"
     content = data / "content"
-    media = stage / "media"
     content.mkdir(parents=True)
-    media.mkdir(parents=True)
 
     index_notes: List[Dict[str, object]] = []
     for note in parsed_notes:
@@ -385,20 +332,10 @@ def build_outputs(source: Path, stage: Path, repository: str, ref: str) -> None:
             }
         )
 
-    for relative, source_path in sorted(
-        assets.items(), key=lambda item: item[0].as_posix()
-    ):
-        destination = media.joinpath(*relative.parts)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source_path, destination)
-
-    clone_display = repository[:-4] if repository.endswith(".git") else repository
     payload = {
         "schemaVersion": 1,
         "source": {
-            "repository": clone_display,
-            "ref": ref,
-            "commit": git_commit(source),
+            "path": "notes/README.md",
             "contentHash": source_hash(source_text.encode("utf-8"), assets),
         },
         "notes": index_notes,
@@ -423,61 +360,38 @@ def file_snapshot(directory: Path) -> Dict[str, bytes]:
 
 
 def output_changes(stage: Path) -> List[str]:
-    changes: List[str] = []
-    for name in ("data", "media"):
-        expected = file_snapshot(stage / name)
-        current = file_snapshot(NOTES_ROOT / name)
-        for relative in sorted(expected.keys() - current.keys()):
-            changes.append(f"+ notes/{name}/{relative}")
-        for relative in sorted(current.keys() - expected.keys()):
-            changes.append(f"- notes/{name}/{relative}")
-        for relative in sorted(expected.keys() & current.keys()):
-            if expected[relative] != current[relative]:
-                changes.append(f"~ notes/{name}/{relative}")
+    expected = file_snapshot(stage / "data")
+    current = file_snapshot(NOTES_ROOT / "data")
+    changes = []
+    for relative in sorted(expected.keys() | current.keys()):
+        if relative not in current:
+            changes.append(f"+ notes/data/{relative}")
+        elif relative not in expected:
+            changes.append(f"- notes/data/{relative}")
+        elif expected[relative] != current[relative]:
+            changes.append(f"~ notes/data/{relative}")
     return changes
 
 
-def remove_path(path: Path) -> None:
-    if path.is_symlink() or path.is_file():
-        path.unlink()
-    elif path.exists():
-        shutil.rmtree(path)
-
-
 def install_outputs(stage: Path) -> None:
-    names = ("data", "media")
-    backup = NOTES_ROOT / f".sync-notes-backup-{uuid.uuid4().hex}"
-    backup.mkdir()
-    installed = set()
-    preserve_backup = False
+    target = NOTES_ROOT / "data"
+    backup = stage / "previous-data"
+    if target.exists():
+        os.replace(target, backup)
     try:
-        for name in names:
-            target = NOTES_ROOT / name
-            old = backup / name
-            if target.exists() or target.is_symlink():
-                os.replace(target, old)
-            os.replace(stage / name, target)
-            installed.add(name)
-    except Exception as error:
-        rollback_errors = []
-        for name in reversed(names):
-            target = NOTES_ROOT / name
-            old = backup / name
+        os.replace(stage / "data", target)
+    except OSError as error:
+        if backup.exists():
             try:
-                if name in installed:
-                    remove_path(target)
-                if old.exists() or old.is_symlink():
-                    os.replace(old, target)
-            except Exception as rollback_error:  # pragma: no cover - catastrophic I/O
-                rollback_errors.append(str(rollback_error))
-        preserve_backup = bool(rollback_errors)
-        detail = f"; rollback errors: {'; '.join(rollback_errors)}" if rollback_errors else ""
-        raise SyncError(f"could not install generated notes: {error}{detail}") from error
-    finally:
-        # If rollback itself ever fails, keep the old files in their explicit
-        # backup directory rather than deleting the last recoverable copy.
-        if backup.exists() and not preserve_backup:
-            shutil.rmtree(backup)
+                os.replace(backup, target)
+            except OSError as rollback_error:
+                # Leave the backup in staging so it can be recovered manually.
+                raise SyncError(
+                    f"could not restore generated notes: {rollback_error}; backup: {backup}"
+                ) from error
+        raise
+    if backup.exists():
+        shutil.rmtree(backup)
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -485,8 +399,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     NOTES_ROOT.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".sync-notes-stage-", dir=str(NOTES_ROOT)))
     try:
-        with source_checkout(args) as source:
-            build_outputs(source, stage, args.repo, args.ref)
+        source = source_checkout(args.staged, stage)
+        build_outputs(source, stage)
 
         changes = output_changes(stage)
         if args.check:
@@ -503,7 +417,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 0
 
         install_outputs(stage)
-        print(f"Synced {len(file_snapshot(NOTES_ROOT / 'data')) - 1} notes.")
+        print(f"Generated {len(file_snapshot(NOTES_ROOT / 'data')) - 1} notes.")
         for change in changes:
             print(f"  {change}")
         return 0
@@ -511,7 +425,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"sync-notes: {error}", file=sys.stderr)
         return 2
     finally:
-        if stage.exists():
+        if not (stage / "previous-data").exists():
             shutil.rmtree(stage)
 
 

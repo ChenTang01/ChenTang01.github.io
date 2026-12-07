@@ -1,4 +1,4 @@
-<img src="media/pic/flexible-processes-designs.svg" alt="Flexibility designs" style="zoom:50%;" />
+<img src="pic/flexible-processes-designs.svg" alt="Flexibility designs" style="zoom:50%;" />
 
 - **Independent Capacity Allocations** (Single-period problem)
   - Model: $Z(d,A)=\max \sum_{(i,j)\in A} x_{ij}, s.t. \sum_{i=1}^{m} x_{ij} \le d_j, \sum_{j=1}^{n} x_{ij} \le C_i.$

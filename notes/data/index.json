@@ -1,9 +1,7 @@
 {
   "schemaVersion": 1,
   "source": {
-    "repository": "https://github.com/ChenTang01/Notes",
-    "ref": "main",
-    "commit": "85faf3b8bddbe1e08f19056f8620fde0505d5b0d",
+    "path": "notes/README.md",
     "contentHash": "7700b7ec2c074c91da2b6528489d60ddcd54757dd6b01eddca8855ebd3dee487"
   },
   "notes": [

@@ -1,6 +1,5 @@
 #!/bin/bash
-# Double-click in Finder to sync, or run ./sync-notes.command --check.
-# Forward all arguments to the shared Python sync script.
+# Double-click in Finder to rebuild from notes/README.md.
 
 export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 export PYTHONUTF8=1
@@ -26,7 +25,7 @@ finish() {
 }
 trap finish EXIT
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || {
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || {
     printf 'Could not open the website folder.\n' >&2
     exit 2
 }
@@ -44,15 +43,15 @@ if [[ -z "$sync_python" ]]; then
     exit 2
 fi
 
-printf 'Syncing notes…\n\n'
+printf 'Generating notes from notes/README.md…\n\n'
 "$sync_python" scripts/sync_notes.py "$@"
 sync_result=$?
 
 if [[ "$sync_check" == true && $sync_result -eq 1 ]]; then
-    printf '\nUpdates are available. Double-click this file to sync.\n'
+    printf '\nGenerated notes are out of date. Double-click this file to rebuild them.\n'
 elif [[ $sync_result -ne 0 ]]; then
-    printf '\nSync failed (exit code %s). See the message above.\n' "$sync_result" >&2
+    printf '\nGeneration failed (exit code %s). See the message above.\n' "$sync_result" >&2
 elif [[ "$sync_check" == false && $# -eq 0 ]]; then
-    printf '\nSync complete. To publish local changes, commit and push them to GitHub.\n'
+    printf '\nGeneration complete. Stage the source changes, then commit and push to publish them.\n'
 fi
 exit "$sync_result"

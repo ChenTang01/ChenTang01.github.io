@@ -3,3 +3,4 @@ TC202/
 .DS_Store
 __pycache__/
 *.pyc
+/notes/.sync-notes-stage-*/

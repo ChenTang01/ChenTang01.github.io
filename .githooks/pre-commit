@@ -1,0 +1,5 @@
+#!/bin/sh
+# Rebuild from the files in the commit, including when only some edits are staged.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+python3 scripts/sync_notes.py --staged && git add -A -- notes/data

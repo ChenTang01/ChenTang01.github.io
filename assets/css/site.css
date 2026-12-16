@@ -8,13 +8,22 @@
   --gold-deep: #725d2f;
   --line: rgba(18, 21, 18, 0.18);
   --hairline: rgba(18, 21, 18, 0.1);
-  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, "Times New Roman", serif;
+  --sans: "Helvetica Neue", "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  --raised:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 1px 2px rgba(60, 50, 24, 0.07),
+    0 5px 14px rgba(60, 50, 24, 0.07);
+  --lifted:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 2px 4px rgba(60, 50, 24, 0.07),
+    0 10px 26px rgba(60, 50, 24, 0.13);
+  --pressed:
+    0 1px 3px rgba(60, 50, 24, 0.16) inset,
+    0 1px 1px rgba(60, 50, 24, 0.04);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --node-x: 50vw;
   --node-y: 68vh;
-  --notes-x: 86vw;
-  --notes-y: 58vh;
 }
 
 *,
@@ -35,6 +44,7 @@ body {
   overflow-x: hidden;
   color: var(--ink);
   background:
+    radial-gradient(circle, rgba(23, 27, 25, 0.02) 0.45px, transparent 0.55px) 0 0 / 5px 5px,
     radial-gradient(circle at 76% 35%, rgba(250, 248, 242, 0.92), transparent 42%),
     var(--paper);
   font-family: var(--sans);
@@ -179,10 +189,12 @@ a {
   width: 12px;
   height: 12px;
   flex: 0 0 12px;
-  background: var(--gold);
+  background: radial-gradient(circle at 36% 30%, #d3bd84, var(--gold) 52%, #8a713a);
   border: 3px solid var(--paper);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(114, 93, 47, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(114, 93, 47, 0.72),
+    0 3px 8px rgba(114, 93, 47, 0.2);
 }
 
 .line-node__dot::after {
@@ -198,23 +210,38 @@ a {
 
 .line-node__label {
   display: block;
-  padding: 8px 13px 7px;
-  background: var(--paper-glass);
+  padding: 8px 14px 7px;
+  background: linear-gradient(rgba(255, 254, 250, 0.94), rgba(245, 242, 234, 0.9));
   border: 1px solid var(--hairline);
   border-radius: 999px;
+  box-shadow: var(--raised);
   backdrop-filter: blur(10px);
   transition:
     color 220ms ease,
-    background 220ms ease,
     border-color 220ms ease,
+    box-shadow 320ms var(--ease-out),
+    scale 320ms var(--ease-out),
     transform 420ms var(--ease-out);
 }
 
 .line-node:hover .line-node__label,
 .line-node:focus-visible .line-node__label {
   color: var(--gold-deep);
-  background: rgba(250, 248, 242, 0.96);
   border-color: rgba(165, 139, 79, 0.52);
+  box-shadow: var(--lifted);
+}
+
+/* A press gives way at once and springs back slowly. */
+.line-node:active .line-node__label {
+  box-shadow: var(--pressed);
+  scale: 0.955;
+  transition-duration: 70ms;
+}
+
+.line-node:active .line-node__dot::after {
+  opacity: 1;
+  transform: scale(0.8);
+  transition-duration: 70ms;
 }
 
 .line-node--start:hover .line-node__label,
@@ -242,31 +269,6 @@ a {
 .line-node:focus-visible .line-node__label {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-}
-
-.transition-wash {
-  position: fixed;
-  z-index: 90;
-  inset: 0;
-  pointer-events: none;
-  background: var(--ink);
-  clip-path: circle(0 at var(--notes-x) var(--notes-y));
-}
-
-.home-page.is-leaving .identity,
-.home-page.is-leaving .line-node {
-  opacity: 0;
-  transition: opacity 320ms ease;
-}
-
-.home-page.is-leaving .fold-canvas {
-  opacity: 0.26;
-  filter: blur(4px);
-}
-
-.home-page.is-leaving .transition-wash {
-  clip-path: circle(155vmax at var(--notes-x) var(--notes-y));
-  transition: clip-path 620ms var(--ease-out);
 }
 
 @keyframes identity-enter {
@@ -363,6 +365,56 @@ a {
   .line-node--middle:focus-visible .line-node__label {
     transform: translate(-50%, -4px);
   }
+}
+
+/* A label hung below its dot, where there is no room beside it. */
+.line-node--middle.is-label-dropped {
+  display: block;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+}
+
+.line-node--middle.is-label-dropped .line-node__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.line-node--middle.is-label-dropped .line-node__label {
+  position: absolute;
+  top: calc(50% + var(--label-drop, 12px));
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.line-node--middle.is-label-dropped:hover .line-node__label,
+.line-node--middle.is-label-dropped:focus-visible .line-node__label {
+  transform: translate(-50%, 4px);
+}
+
+.line-node--middle.is-label-dropped::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: calc(var(--label-drop, 12px) + 4px);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.line-node--middle.is-label-dropped::after {
+  position: absolute;
+  top: calc(50% + 7px);
+  left: 50%;
+  width: 1px;
+  height: max(0px, calc(var(--label-drop, 12px) - 12px));
+  content: "";
+  pointer-events: none;
+  background: var(--line);
 }
 
 @media (max-width: 350px) {

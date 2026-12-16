@@ -1,7 +1,6 @@
 (() => {
   const canvas = document.querySelector("[data-fold-canvas]");
   const landing = document.querySelector(".landing");
-  const transitionLink = document.querySelector("[data-notes-transition]");
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointerQuery = window.matchMedia("(pointer: fine)");
 
@@ -27,8 +26,9 @@
       this.projected = [];
       this.hoveredAction = null;
       this.focusedAction = null;
-      this.exiting = false;
       this.resizeFrame = 0;
+      this.speed = 0;
+      this.age = 0; // seconds of animation shown so far
 
       this.model = [
         { x: -2.48, y: 0, z: 0 },
@@ -50,12 +50,12 @@
           element: document.querySelector('[data-line-node="cv"]'),
           index: 0
         },
-        linkedin: {
-          element: document.querySelector('[data-line-node="linkedin"]'),
+        travel: {
+          element: document.querySelector('[data-line-node="travel"]'),
           index: 5
         },
-        notes: {
-          element: document.querySelector('[data-line-node="notes"]'),
+        linkedin: {
+          element: document.querySelector('[data-line-node="linkedin"]'),
           index: this.model.length - 1
         }
       };
@@ -186,24 +186,47 @@
       this.frame = 0;
     }
 
-    setExiting(value) {
-      this.exiting = value;
-    }
-
     animate(time) {
       const delta = Math.min(0.04, Math.max(0, (time - this.lastTime) / 1000));
       this.lastTime = time;
 
-      if (this.activeAction === null) {
-        const smoothing = 1 - Math.exp(-delta * 3.6);
-        this.tiltX += (this.targetTiltX - this.tiltX) * smoothing;
-        this.tiltY += (this.targetTiltY - this.tiltY) * smoothing;
-        this.spin = (this.spin + delta * (this.exiting ? 0.22 : 0.078)) %
-          (Math.PI * 2);
-      }
+      this.age += delta;
+
+      // The line comes to rest as the pointer nears a link, so that the link
+      // can be caught, and picks up again softly once the pointer leaves.
+      const calm = this.calmness();
+      const targetSpeed = 0.078 * calm;
+      this.speed += (targetSpeed - this.speed) * (1 - Math.exp(-delta * (calm < 1 ? 9 : 2.4)));
+      this.spin = (this.spin + delta * this.speed) % (Math.PI * 2);
+
+      const smoothing = 1 - Math.exp(-delta * 3.6 * calm);
+      this.tiltX += (this.targetTiltX - this.tiltX) * smoothing;
+      this.tiltY += (this.targetTiltY - this.tiltY) * smoothing;
 
       this.render();
       this.frame = requestAnimationFrame(this.boundAnimate);
+    }
+
+    // 1 when the pointer is far from every link, 0 when it is on or near one.
+    calmness() {
+      if (this.activeAction !== null) return 0;
+      if (!this.pointer.active) return 1;
+      const root = this.root.getBoundingClientRect();
+      const x = this.pointer.x + root.left;
+      const y = this.pointer.y + root.top;
+      let nearest = Infinity;
+      Object.values(this.actions).forEach(({ element }) => {
+        if (!element) return;
+        const box = element.getBoundingClientRect();
+        nearest = Math.min(
+          nearest,
+          Math.hypot(
+            Math.max(box.left - x, 0, x - box.right),
+            Math.max(box.top - y, 0, y - box.bottom)
+          )
+        );
+      });
+      return clamp((nearest - 26) / 120, 0, 1);
     }
 
     projectModel() {
@@ -249,20 +272,35 @@
     updateActionPositions() {
       const bounds = this.root.getBoundingClientRect();
 
-      Object.entries(this.actions).forEach(([name, action]) => {
+      Object.values(this.actions).forEach((action) => {
         const point = this.projected[action.index];
         if (!point || !action.element) return;
 
         action.element.style.setProperty("--node-x", `${point.x.toFixed(2)}px`);
         action.element.style.setProperty("--node-y", `${point.y.toFixed(2)}px`);
-
-        if (name === "notes") {
-          const viewportX = point.x + bounds.left;
-          const viewportY = point.y + bounds.top;
-          document.body.style.setProperty("--notes-x", `${viewportX.toFixed(2)}px`);
-          document.body.style.setProperty("--notes-y", `${viewportY.toFixed(2)}px`);
-        }
       });
+
+      // On narrow screens the Travel label hangs below its dot, clear of the
+      // CV and LinkedIn labels.
+      const { cv, travel, linkedin } = this.actions;
+      const isDropped = this.width <= 760;
+      const outerBottom = isDropped
+        ? Math.max(
+            ...[cv, linkedin].map(
+              ({ element }) =>
+                element?.querySelector(".line-node__label")?.getBoundingClientRect().bottom ?? 0
+            )
+          )
+        : 0;
+      const { element, index } = travel;
+      if (!element) return;
+      element.classList.toggle("is-label-dropped", isDropped);
+      if (isDropped) {
+        const nodeY = this.projected[index].y + bounds.top;
+        element.style.setProperty("--label-drop", `${Math.max(12, outerBottom + 10 - nodeY)}px`);
+      } else {
+        element.style.removeProperty("--label-drop");
+      }
     }
 
     nearestVertex() {
@@ -324,9 +362,20 @@
       context.lineCap = "round";
       context.lineJoin = "round";
 
-      for (let index = 0; index < this.projected.length - 1; index += 1) {
+      // The line draws itself once, from CV to LinkedIn.
+      const segments = this.projected.length - 1;
+      const progress = motionQuery.matches ? 1 : clamp(this.age / 1.5, 0, 1);
+      const drawn = (1 - (1 - progress) ** 3) * segments;
+
+      for (let index = 0; index < Math.min(segments, drawn); index += 1) {
         const start = this.projected[index];
-        const end = this.projected[index + 1];
+        const next = this.projected[index + 1];
+        const part = Math.min(1, drawn - index);
+        const end = {
+          x: start.x + (next.x - start.x) * part,
+          y: start.y + (next.y - start.y) * part,
+          depth: next.depth
+        };
         const depth = (start.depth + end.depth) / 2;
         const emphasized =
           emphasizedIndex !== null &&
@@ -343,7 +392,7 @@
       }
 
       this.projected.forEach((point, index) => {
-        if (index === 0 || index === this.projected.length - 1) return;
+        if (index === 0 || index === this.projected.length - 1 || index > drawn) return;
         const emphasized = index === emphasizedIndex;
         context.fillStyle = emphasized
           ? "rgba(165, 139, 79, 0.96)"
@@ -352,6 +401,49 @@
         context.arc(point.x, point.y, emphasized ? 3.25 : 1.7 + point.depth, 0, Math.PI * 2);
         context.fill();
       });
+      context.restore();
+    }
+
+    // A glint of light that now and then runs along the line.
+    drawGlint(context) {
+      if (motionQuery.matches || this.age < 2) return;
+      const cycle = ((this.age - 2) % 9) / 3.4;
+      if (cycle > 1) return;
+
+      const lengths = [0];
+      for (let index = 1; index < this.projected.length; index += 1) {
+        const a = this.projected[index - 1];
+        const b = this.projected[index];
+        lengths.push(lengths[index - 1] + Math.hypot(b.x - a.x, b.y - a.y));
+      }
+      const total = lengths[lengths.length - 1];
+      const pointAt = (distance) => {
+        let index = 1;
+        while (index < lengths.length - 1 && lengths[index] < distance) index += 1;
+        const t = (distance - lengths[index - 1]) / (lengths[index] - lengths[index - 1] || 1);
+        const a = this.projected[index - 1];
+        const b = this.projected[index];
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      };
+
+      const reach = total * 0.09;
+      const center = -reach + (total + reach * 2) * cycle;
+      const pieces = 28;
+      context.save();
+      context.lineWidth = 1.7;
+      context.lineCap = "round";
+      for (let piece = 0; piece < pieces; piece += 1) {
+        const from = center - reach + (reach * 2 * piece) / pieces;
+        const to = from + (reach * 2) / pieces;
+        if (from < 0 || to > total) continue;
+        const a = pointAt(from);
+        const b = pointAt(to);
+        context.strokeStyle = `rgba(190, 160, 88, ${0.85 * Math.sin((Math.PI * (piece + 0.5)) / pieces) ** 2})`;
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.stroke();
+      }
       context.restore();
     }
 
@@ -396,32 +488,10 @@
 
       this.drawProjection(context);
       this.drawLine(context, emphasizedIndex);
+      this.drawGlint(context);
       this.drawFeedback(context, nearest);
     }
   }
 
-  const scene = canvas && landing ? new FoldedLineScene(canvas, landing) : null;
-
-  const shouldAnimateNavigation = (event, link) => {
-    if (motionQuery.matches || event.defaultPrevented || event.button !== 0) {
-      return false;
-    }
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return false;
-    }
-    return !link.target || link.target === "_self";
-  };
-
-  transitionLink?.addEventListener("click", (event) => {
-    if (!shouldAnimateNavigation(event, transitionLink)) return;
-    event.preventDefault();
-    document.body.classList.add("is-leaving");
-    scene?.setExiting(true);
-    window.setTimeout(() => window.location.assign(transitionLink.href), 560);
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("is-leaving");
-    scene?.setExiting(false);
-  });
+  if (canvas && landing) new FoldedLineScene(canvas, landing);
 })();

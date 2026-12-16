@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A map of the flights Chen Tang has taken." />
+    <meta name="theme-color" content="#f1efe9" />
+    <title>Travel · Chen Tang</title>
+    <link
+      rel="icon"
+      href="https://www.gatech.edu/themes/custom/gatech/favicon.ico"
+    />
+    <link rel="stylesheet" href="../assets/css/travel.css?v=20261215e" />
+    <script type="module" src="../assets/js/travel.js?v=20261215e"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#flight-log">Skip to the list of flights</a>
+
+    <main class="atlas">
+      <section class="map" aria-label="Flight map" data-map>
+        <canvas class="map__canvas" aria-hidden="true" data-canvas></canvas>
+
+        <header class="masthead">
+          <a class="back" href="../">← Chen Tang</a>
+          <h1>Travel</h1>
+        </header>
+
+        <div class="card" aria-hidden="true" hidden data-card>
+          <div class="card__route">
+            <span data-card-from></span>
+            <svg viewBox="0 0 64 12" aria-hidden="true">
+              <path d="M1 6h60M56.5 1.8 61.5 6l-5 4.2" />
+            </svg>
+            <span data-card-to></span>
+          </div>
+          <p class="card__airports" data-card-airports></p>
+          <dl>
+            <div><dt>Year</dt><dd data-card-year></dd></div>
+            <div><dt>Flight</dt><dd data-card-flight></dd></div>
+            <div><dt>Aircraft</dt><dd data-card-aircraft></dd></div>
+          </dl>
+        </div>
+
+      </section>
+
+      <section class="log" id="flight-log" aria-label="Flights" tabindex="-1" data-log></section>
+    </main>
+    <noscript><p class="noscript">This map needs JavaScript.</p></noscript>
+  </body>
+</html>
